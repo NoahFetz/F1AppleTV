@@ -191,14 +191,10 @@ extension PlayerCollectionViewController {
             self.playerItems[newIndex] = temp
             self.orderChannels()
 
-            // Handle audio: unmute and restore volume for new main player, mute and lower volume for previous main (now sidebar)
             newMainPlayer?.isMuted = false
             newMainPlayer?.volume = previousMainVolume  // Use the volume from what was the main player
 
             previousMainPlayer?.isMuted = true
-            previousMainPlayer?.volume = 0.0  // Set volume to 0 to ensure no audio leaks
-
-            print("Swapped main player: unmuted new main (volume: \(newMainPlayer?.volume ?? 0)), muted and silenced sidebar player")
 
             // Update layout and reload
             refreshPlayerLayout(focusedID: focusedID)
